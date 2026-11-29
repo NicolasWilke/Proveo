@@ -1,21 +1,19 @@
 /* Layout: aplicación con cabecera fija y columnas de trabajo; la "ficha" con sello es la pieza central.
-   Marca Unísono (antes Proveo): por ahora Montserrat y la paleta de Proveo; el logo nuevo usa marino #13223F y verde azulado #0F7C7F. */
-/* Paleta de marca (hoja de marca): marino #0B2D5B, azul #1E88E5, verde #00C853, gris claro #E8EEF5.
-   El azul y el verde de marca no alcanzan contraste AA como texto sobre blanco: para texto y botones
-   se usan #1565C0 y #00873A; los tonos puros quedan para acentos y el logo. */
+   Marca Unísono, paleta "Turquesa fresca": tinta #102A2E, turquesa #0A7A73 (botones y enlaces, AA sobre blanco),
+   turquesa del logo #0E9C8E (solo gráfico, no texto), acento coral #F28C6B (solo detalles, no texto). */
 :root {
-  --papel: #E8EEF5;
+  --papel: #F7F8F8;
   --superficie: #FFFFFF;
-  --superficie-2: #F3F6FA;
-  --tinta: #0B2D5B;
-  --tenue: #4F6280;
-  --linea: #D3DCE8;
-  --sello: #1565C0;
-  --sello-hover: #0B2D5B;
-  --sello-suave: #E1EEFC;
+  --superficie-2: #EEF0F0;
+  --tinta: #102A2E;
+  --tenue: #586A6D;
+  --linea: #DEE1E2;
+  --sello: #0A7A73;
+  --sello-hover: #085F5A;
+  --sello-suave: #EBF4F3;
   --sello-txt: #FFFFFF;
-  --acento: #1E88E5;
-  --verde: #00C853;
+  --acento: #F28C6B;
+  --verde: #0E9C8E;
   --senal: #8A5900;
   --senal-suave: #FBEFD3;
   --senal-borde: #E9B44C;
@@ -23,8 +21,8 @@
   --ok-suave: #DCF5E6;
   --mal: #A8332D;
   --mal-suave: #F8E0DE;
-  --sombra: 0 1px 0 rgb(11 45 91 / 0.04), 0 12px 32px -18px rgb(11 45 91 / 0.3);
-  --velo: rgb(11 45 91 / 0.45);
+  --sombra: 0 1px 0 rgb(16 42 46 / 0.04), 0 12px 32px -18px rgb(16 42 46 / 0.3);
+  --velo: rgb(16 42 46 / 0.45);
 
   --f-display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   --f-texto: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -36,8 +34,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --papel: #06152B; --superficie: #0C1F3A; --superficie-2: #112847; --tinta: #E8EEF5; --tenue: #9DAEC6; --linea: #1F3B62;
-    --sello: #5AAAF2; --sello-hover: #86C1F6; --sello-suave: #123460; --sello-txt: #06152B; --acento: #1E88E5; --verde: #00C853;
+    --papel: #071A1C; --superficie: #0D2427; --superficie-2: #122E31; --tinta: #E6F0EF; --tenue: #9BB3B1; --linea: #1F3F42;
+    --sello: #3CC8B8; --sello-hover: #72DACE; --sello-suave: #0F3B39; --sello-txt: #071A1C; --acento: #F28C6B; --verde: #3CC8B8;
     --senal: #F2BC4E; --senal-suave: #3A2B0C; --senal-borde: #9C7322;
     --ok: #2FD47A; --ok-suave: #0B3020; --mal: #EE7B74; --mal-suave: #3B1715;
     --sombra: 0 1px 0 rgb(0 0 0 / 0.3), 0 16px 40px -20px rgb(0 0 0 / 0.7); --velo: rgb(0 0 0 / 0.6);
@@ -45,8 +43,8 @@
   }
 }
 :root[data-theme="dark"] {
-  --papel: #06152B; --superficie: #0C1F3A; --superficie-2: #112847; --tinta: #E8EEF5; --tenue: #9DAEC6; --linea: #1F3B62;
-  --sello: #5AAAF2; --sello-hover: #86C1F6; --sello-suave: #123460; --sello-txt: #06152B; --acento: #1E88E5; --verde: #00C853;
+  --papel: #071A1C; --superficie: #0D2427; --superficie-2: #122E31; --tinta: #E6F0EF; --tenue: #9BB3B1; --linea: #1F3F42;
+  --sello: #3CC8B8; --sello-hover: #72DACE; --sello-suave: #0F3B39; --sello-txt: #071A1C; --acento: #F28C6B; --verde: #3CC8B8;
   --senal: #F2BC4E; --senal-suave: #3A2B0C; --senal-borde: #9C7322;
   --ok: #2FD47A; --ok-suave: #0B3020; --mal: #EE7B74; --mal-suave: #3B1715;
   --sombra: 0 1px 0 rgb(0 0 0 / 0.3), 0 16px 40px -20px rgb(0 0 0 / 0.7); --velo: rgb(0 0 0 / 0.6);

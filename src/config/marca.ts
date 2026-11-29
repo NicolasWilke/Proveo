@@ -16,6 +16,6 @@ export const MARCA = {
   contacto: null as string | null,
   logo,
   wordmark,
-  // Paleta de la hoja de marca. Texto azul sobre blanco usa `azulTexto` (contraste AA).
-  colores: { marino: '#0B2D5B', azul: '#1E88E5', azulTexto: '#1565C0', verde: '#00C853', verdeTexto: '#00873A', claro: '#E8EEF5' },
+  // Paleta "Turquesa fresca" (misma que src/styles/tokens.css). `turquesa` es la de texto y botones (AA); `turquesaLogo` solo para gráficos.
+  colores: { tinta: '#102A2E', turquesa: '#0A7A73', turquesaLogo: '#0E9C8E', suave: '#EBF4F3', acento: '#F28C6B', fondo: '#F7F8F8' },
 } as const;
