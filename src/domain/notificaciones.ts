@@ -37,32 +37,32 @@ export function quienCompra(c: Comprador) {
 }
 
 export const marco = (cuerpo: string, pie: string) => `
-<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#0B2D5B;background:#ffffff;border:1px solid #D3DCE8;border-radius:10px;overflow:hidden">
-  <div style="padding:14px 20px;border-bottom:3px solid #1E88E5;background:#0B2D5B;color:#ffffff"><span style="font-weight:800;font-size:20px;letter-spacing:0.02em">Unísono</span><span style="display:block;font-size:12px;color:#B9CBE3;margin-top:2px">Conectando empresas. Generando negocios.</span></div>
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#102A2E;background:#ffffff;border:1px solid #DEE1E2;border-radius:10px;overflow:hidden">
+  <div style="padding:14px 20px;border-bottom:3px solid #0E9C8E;background:#102A2E;color:#ffffff"><span style="font-weight:800;font-size:20px;letter-spacing:0.02em">Unísono</span><span style="display:block;font-size:12px;color:#A9C6C3;margin-top:2px">Conectando empresas. Generando negocios.</span></div>
   <div style="padding:20px">${cuerpo}</div>
-  <div style="padding:14px 20px;background:#E8EEF5;color:#4F6280;font-size:12px;line-height:1.5">${pie}</div>
+  <div style="padding:14px 20px;background:#E8EEF5;color:#586A6D;font-size:12px;line-height:1.5">${pie}</div>
 </div>`;
 
 function bloquePedido(p: PedidoCotizacion, c: Comprador, urlBase: string) {
   return `
-  <p style="margin:0 0 4px;font-size:12px;color:#4F6280;font-family:monospace">${esc(p.id)} · ${esc(rubro(p.rubro).nombre.toUpperCase())}</p>
+  <p style="margin:0 0 4px;font-size:12px;color:#586A6D;font-family:monospace">${esc(p.id)} · ${esc(rubro(p.rubro).nombre.toUpperCase())}</p>
   <h2 style="margin:0 0 8px;font-size:20px;line-height:1.2">${esc(p.titulo)}</h2>
-  <p style="margin:0 0 14px;color:#4F6280">Lo publicó ${esc(conPunto(quienCompra(c)))}${p.privado ? ' Es un pedido privado: te invitaron a cotizar.' : ''}</p>
+  <p style="margin:0 0 14px;color:#586A6D">Lo publicó ${esc(conPunto(quienCompra(c)))}${p.privado ? ' Es un pedido privado: te invitaron a cotizar.' : ''}</p>
   <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px">
-    <tr><td style="padding:6px 0;color:#4F6280;width:140px">${p.items.length > 1 ? 'Ítems' : 'Cantidad'}</td><td style="padding:6px 0">${esc(cantidad(p))}</td></tr>
-    <tr><td style="padding:6px 0;color:#4F6280">Entrega</td><td style="padding:6px 0">${esc(p.entrega)}</td></tr>
-    <tr><td style="padding:6px 0;color:#4F6280">Pago</td><td style="padding:6px 0">${esc(p.pago)}</td></tr>
-    ${p.moneda === 'USD' ? '<tr><td style="padding:6px 0;color:#4F6280">Moneda</td><td style="padding:6px 0;font-weight:bold">Cotizar en dólares</td></tr>' : ''}
-    <tr><td style="padding:6px 0;color:#4F6280">Zona</td><td style="padding:6px 0">${esc(p.zona)}</td></tr>
-    <tr><td style="padding:6px 0;color:#4F6280">Cotizaciones hasta</td><td style="padding:6px 0;color:#8A5900;font-weight:bold">${cierre(p)}</td></tr>
+    <tr><td style="padding:6px 0;color:#586A6D;width:140px">${p.items.length > 1 ? 'Ítems' : 'Cantidad'}</td><td style="padding:6px 0">${esc(cantidad(p))}</td></tr>
+    <tr><td style="padding:6px 0;color:#586A6D">Entrega</td><td style="padding:6px 0">${esc(p.entrega)}</td></tr>
+    <tr><td style="padding:6px 0;color:#586A6D">Pago</td><td style="padding:6px 0">${esc(p.pago)}</td></tr>
+    ${p.moneda === 'USD' ? '<tr><td style="padding:6px 0;color:#586A6D">Moneda</td><td style="padding:6px 0;font-weight:bold">Cotizar en dólares</td></tr>' : ''}
+    <tr><td style="padding:6px 0;color:#586A6D">Zona</td><td style="padding:6px 0">${esc(p.zona)}</td></tr>
+    <tr><td style="padding:6px 0;color:#586A6D">Cotizaciones hasta</td><td style="padding:6px 0;color:#8A5900;font-weight:bold">${cierre(p)}</td></tr>
   </table>
-  <a href="${urlBase}/cotizaciones/${encodeURIComponent(p.id)}" style="display:inline-block;background:#1565C0;color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:6px">Ver pedido y cotizar</a>`;
+  <a href="${urlBase}/cotizaciones/${encodeURIComponent(p.id)}" style="display:inline-block;background:#0A7A73;color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:6px">Ver pedido y cotizar</a>`;
 }
 
 const pieComun = (p: Proveedor, urlBase: string) =>
   `Te llega porque ${esc(p.empresa)} publica en ${esc(p.rubros.map((r) => rubro(r).nombre).join(', '))}. ` +
   `Los datos de contacto del comprador se liberan solo si acepta tu solicitud o elige tu cotización. ` +
-  `<a href="${urlBase}/panel" style="color:#1565C0">Recibir un resumen diario o pausar avisos</a>.`;
+  `<a href="${urlBase}/panel" style="color:#0A7A73">Recibir un resumen diario o pausar avisos</a>.`;
 
 export function mailDePedido(p: PedidoCotizacion, c: Comprador, prov: Proveedor, urlBase: string): MailCompuesto {
   const asunto = `Nuevo pedido en ${rubro(p.rubro).nombre}: ${p.titulo}`;
@@ -97,9 +97,9 @@ export function mailPedidoDePlan(p: PedidoDePlan, urlBase: string): MailCompuest
   const html = marco(`
   <p style="margin:0 0 12px;font-weight:bold">Un proveedor quiere pagar. Escribile hoy para coordinar la transferencia.</p>
   <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px">
-    ${filas.map(([k, v]) => `<tr><td style="padding:6px 0;color:#4F6280;width:120px">${k}</td><td style="padding:6px 0">${esc(v)}</td></tr>`).join('')}
+    ${filas.map(([k, v]) => `<tr><td style="padding:6px 0;color:#586A6D;width:120px">${k}</td><td style="padding:6px 0">${esc(v)}</td></tr>`).join('')}
   </table>
-  <a href="${urlBase}/admin/cuentas" style="display:inline-block;background:#1565C0;color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:6px">Activar el plan en Cuentas y planes</a>`,
+  <a href="${urlBase}/admin/cuentas" style="display:inline-block;background:#0A7A73;color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:6px">Activar el plan en Cuentas y planes</a>`,
   'Aviso interno para el equipo de Unísono. Llega a las cuentas que figuran en la colección admins de Firestore.');
   const texto = [
     'Un proveedor quiere pagar. Escribile hoy para coordinar la transferencia.', '',

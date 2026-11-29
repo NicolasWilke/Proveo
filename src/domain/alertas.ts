@@ -19,8 +19,8 @@ export const cerro = (p: PedidoCotizacion & { cierreAvisado?: boolean }, ahora =
 /** Ofertas nuevas desde el último aviso al comprador. */
 export const ofertasSinAvisar = (p: PedidoCotizacion & { ofertasAvisadas?: number }) => Math.max(0, p.ofertas - (p.ofertasAvisadas ?? 0));
 
-const boton = (url: string, texto: string) => `<a href="${url}" style="display:inline-block;background:#1565C0;color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:6px">${esc(texto)}</a>`;
-const titulo = (p: PedidoCotizacion) => `<p style="margin:0 0 4px;font-size:12px;color:#4F6280;font-family:monospace">${esc(p.id)}</p><h2 style="margin:0 0 12px;font-size:20px;line-height:1.2">${esc(p.titulo)}</h2>`;
+const boton = (url: string, texto: string) => `<a href="${url}" style="display:inline-block;background:#0A7A73;color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 18px;border-radius:6px">${esc(texto)}</a>`;
+const titulo = (p: PedidoCotizacion) => `<p style="margin:0 0 4px;font-size:12px;color:#586A6D;font-family:monospace">${esc(p.id)}</p><h2 style="margin:0 0 12px;font-size:20px;line-height:1.2">${esc(p.titulo)}</h2>`;
 const parrafo = (t: string) => `<p style="margin:0 0 14px">${t}</p>`;
 const PIE = 'Recibís este mail por tu actividad en Unísono. Los precios de cada oferta solo los ve quien publicó el pedido.';
 const url = (base: string, p: PedidoCotizacion) => `${base}/cotizaciones/${encodeURIComponent(p.id)}`;
@@ -39,7 +39,7 @@ export function mailRecordatorio(p: PedidoCotizacion, prov: Persona, base: strin
 export function mailConsultaRespondida(p: PedidoCotizacion, c: Consulta, prov: Persona, base: string) {
   return armar(`[Aclaración] El comprador respondió una consulta sobre ${p.titulo}`, [
     { html: parrafo(`Hola ${esc(prov.nombre)}, hay una respuesta nueva en las consultas del pedido. La ven todos los proveedores.`) + titulo(p), texto: `Hola ${prov.nombre}, hay una respuesta nueva en las consultas del pedido ${p.id} · ${p.titulo}.` },
-    { html: `<p style="margin:0 0 6px;color:#4F6280">Pregunta</p><blockquote style="margin:0 0 12px;padding:8px 12px;border-left:3px solid #D3DCE8">${esc(c.pregunta)}</blockquote><p style="margin:0 0 6px;color:#4F6280">Respuesta</p><blockquote style="margin:0 0 16px;padding:8px 12px;border-left:3px solid #1E88E5">${esc(c.respuesta ?? '')}</blockquote>` + boton(url(base, p), 'Ver el pedido'), texto: `Pregunta: ${c.pregunta}\nRespuesta: ${c.respuesta}\n${url(base, p)}` },
+    { html: `<p style="margin:0 0 6px;color:#586A6D">Pregunta</p><blockquote style="margin:0 0 12px;padding:8px 12px;border-left:3px solid #DEE1E2">${esc(c.pregunta)}</blockquote><p style="margin:0 0 6px;color:#586A6D">Respuesta</p><blockquote style="margin:0 0 16px;padding:8px 12px;border-left:3px solid #0E9C8E">${esc(c.respuesta ?? '')}</blockquote>` + boton(url(base, p), 'Ver el pedido'), texto: `Pregunta: ${c.pregunta}\nRespuesta: ${c.respuesta}\n${url(base, p)}` },
   ]);
 }
 
@@ -85,7 +85,7 @@ export function mailNoSeleccionado(p: PedidoCotizacion, prov: Persona, base: str
 // ── Compras recientes
 export function mailSolicitudValor(s: SolicitudValor, prov: Persona, c: Comprador, vence: string, base: string) {
   return armar(`Te piden valor: ${s.nombre}`, [
-    { html: parrafo(`Hola ${esc(prov.nombre)}, ${esc(quienCompra(c))} vio en Compras recientes algo que ganaste y te pide tu valor vigente para <strong>${new Intl.NumberFormat('es-AR').format(s.cantidad)} ${esc(s.unidad)}</strong> de ${esc(s.nombre)}.`) + (s.mensaje ? `<blockquote style="margin:0 0 14px;padding:8px 12px;border-left:3px solid #D3DCE8">${esc(s.mensaje)}</blockquote>` : '') + parrafo(`Tenés hasta el <strong>${fecha(vence)}</strong> para responder. Tu precio adjudicado no lo vio nadie.`) + boton(`${base}/panel`, 'Responder'), texto: `Hola ${prov.nombre}, ${quienCompra(c)} te pide tu valor vigente para ${s.cantidad} ${s.unidad} de ${s.nombre}.${s.mensaje ? `\n"${s.mensaje}"` : ''}\nRespondé hasta el ${fecha(vence)}: ${base}/panel` },
+    { html: parrafo(`Hola ${esc(prov.nombre)}, ${esc(quienCompra(c))} vio en Compras recientes algo que ganaste y te pide tu valor vigente para <strong>${new Intl.NumberFormat('es-AR').format(s.cantidad)} ${esc(s.unidad)}</strong> de ${esc(s.nombre)}.`) + (s.mensaje ? `<blockquote style="margin:0 0 14px;padding:8px 12px;border-left:3px solid #DEE1E2">${esc(s.mensaje)}</blockquote>` : '') + parrafo(`Tenés hasta el <strong>${fecha(vence)}</strong> para responder. Tu precio adjudicado no lo vio nadie.`) + boton(`${base}/panel`, 'Responder'), texto: `Hola ${prov.nombre}, ${quienCompra(c)} te pide tu valor vigente para ${s.cantidad} ${s.unidad} de ${s.nombre}.${s.mensaje ? `\n"${s.mensaje}"` : ''}\nRespondé hasta el ${fecha(vence)}: ${base}/panel` },
   ]);
 }
 
